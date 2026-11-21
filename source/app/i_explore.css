@@ -245,7 +245,8 @@
   padding: .85rem 1rem;
   border-radius: 10px;
   background: var(--paper);
-  border: 1.5px solid color-mix(in srgb, var(--vol) 38%, var(--rule));
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--vol);
   font-family: var(--sans);
   font-size: .86rem;
   line-height: 1.52;
@@ -267,7 +268,8 @@
 .xp-tour {
   margin-top: .9rem;
   padding: 1rem 1.1rem;
-  border: 1.5px solid color-mix(in srgb, var(--vol) 38%, var(--rule));
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--vol);
   border-radius: 10px;
   background: var(--paper);
 }
@@ -280,8 +282,8 @@
   margin-bottom: .65rem;
 }
 .xp-tour-kicker {
-  font: 700 .76rem/1.35 var(--sans);
-  letter-spacing: .06em;
+  font: 700 .72rem/1.2 var(--sans);
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--vol);
   margin: 0;
@@ -380,7 +382,7 @@
   .explore .explore-stage { display: none !important; }
 }
 
-/* Option D Synthesis: Bioluminescent Deep-Cell Confocal Observatory Preview Card */
+/* Explorer Observatory Preview Card (used when explorerShell is configured with preview) */
 .explore-preview-card {
   margin: 1.2rem 0 1.1rem;
   padding: 1.1rem 1.25rem 1rem;

@@ -87,7 +87,7 @@ struct LivingWorldHomeView: View {
                             Image(systemName: "book.pages.fill")
                             Text(horizontalSizeClass == .compact ? "Mode" : presentationMode.title)
                             Image(systemName: "chevron.down")
-                                .font(.caption2)
+                                .font(.kymaiaCaption2)
                         }
                     }
                     .buttonStyle(JournalCapsuleButtonStyle(prominence: .tinted, size: .small))

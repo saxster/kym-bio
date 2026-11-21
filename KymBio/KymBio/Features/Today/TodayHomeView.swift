@@ -118,22 +118,26 @@ struct TodayHomeView: View {
                         VStack(alignment: .leading, spacing: 5) {
                             HStack {
                                 Text(vol.chRange)
-                                    .font(.system(size: 10.5, weight: .bold, design: .monospaced))
+                                    .standardType(.labelMd)
+                                    .fontWeight(.bold)
+                                    .monospaced()
                                     .tracking(0.6)
                                     .foregroundStyle(vol.stroke)
                                 Spacer()
                                 Image(systemName: "arrow.up.right")
-                                    .font(.system(size: 11, weight: .semibold))
+                                    .standardType(.uiCaption)
+                                    .fontWeight(.semibold)
                                     .foregroundStyle(vol.stroke.opacity(0.8))
                             }
                             Text(vol.title)
-                                .font(.system(size: 16.5, weight: .bold, design: .serif))
+                                .standardType(.headlineSm)
+                                .fontWeight(.bold)
                                 .foregroundStyle(forestInk)
                                 .lineLimit(2)
                                 .minimumScaleFactor(0.85)
                                 .multilineTextAlignment(.leading)
                             Text(vol.sub)
-                                .font(.system(size: 12.5, weight: .regular, design: .default))
+                                .standardType(.uiBody)
                                 .foregroundStyle(Color(red: 0.28, green: 0.35, blue: 0.31))
                                 .lineLimit(2)
                                 .multilineTextAlignment(.leading)
@@ -141,11 +145,11 @@ struct TodayHomeView: View {
                         .padding(14)
                         .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
                         .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            RoundedRectangle(cornerRadius: CornerRadius.medium, style: .continuous)
                                 .fill(ragSurface)
                         )
                         .overlay(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            RoundedRectangle(cornerRadius: CornerRadius.medium, style: .continuous)
                                 .strokeBorder(vol.stroke.opacity(0.65), lineWidth: 1.4)
                         )
                     }
@@ -156,11 +160,11 @@ struct TodayHomeView: View {
         }
         .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
+            RoundedRectangle(cornerRadius: CornerRadius.large, style: .continuous)
                 .fill(Color(red: 0.96, green: 0.94, blue: 0.89))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
+            RoundedRectangle(cornerRadius: CornerRadius.large, style: .continuous)
                 .strokeBorder(brassAccent.opacity(0.45), lineWidth: 1.4)
         )
     }
@@ -168,19 +172,22 @@ struct TodayHomeView: View {
     private func herbariumHeroCopyColumn(forestInk: Color, brassAccent: Color) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("WRITTEN FOR KYM · NATURAL HISTORY & FORENSIC BIOLOGY")
-                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                .standardType(.labelMd)
+                .fontWeight(.bold)
+                .monospaced()
                 .tracking(0.6)
                 .foregroundStyle(brassAccent)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("The Living World")
-                .font(.system(size: horizontalSizeClass == .compact ? 30 : 34, weight: .bold, design: .serif))
+                .standardType(horizontalSizeClass == .compact ? .headlineLg : .display)
+                .fontWeight(.bold)
                 .foregroundStyle(forestInk)
                 .lineLimit(1)
                 .minimumScaleFactor(0.72)
 
             Text("From a dry moong seed on a Malabar Hill kitchen shelf to thirty-seven trillion cooperating cells—sixteen detective investigations into how matter wakes up, steals sunlight, copies a four-letter code, and thinks.")
-                .font(.system(size: 15, weight: .regular, design: .serif))
+                .standardType(.bodyMd)
                 .foregroundStyle(Color(red: 0.20, green: 0.28, blue: 0.24))
                 .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
@@ -195,7 +202,8 @@ struct TodayHomeView: View {
                         Text("Begin Chapter 0")
                         Image(systemName: "arrow.right")
                     }
-                    .font(.system(size: 13.5, weight: .semibold))
+                    .standardType(.uiBody)
+                    .fontWeight(.semibold)
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.91))
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
@@ -210,7 +218,8 @@ struct TodayHomeView: View {
                     store.selectedRoom = .livingWorld
                 } label: {
                     Text("Open 3D Cell Observatory")
-                        .font(.system(size: 13.5, weight: .semibold))
+                        .standardType(.uiBody)
+                        .fontWeight(.semibold)
                         .foregroundStyle(forestInk)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
@@ -230,11 +239,11 @@ struct TodayHomeView: View {
         let goldStroke = Color(red: 0.82, green: 0.64, blue: 0.32)
         let emeraldGlow = Color(red: 0.20, green: 0.72, blue: 0.50)
         return ZStack {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: CornerRadius.medium, style: .continuous)
                 .fill(forestInk)
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: CornerRadius.medium, style: .continuous)
                 .strokeBorder(goldStroke, lineWidth: 1.8)
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
+            RoundedRectangle(cornerRadius: CornerRadius.small, style: .continuous)
                 .strokeBorder(goldStroke.opacity(0.45), lineWidth: 1.0)
                 .padding(5)
 
@@ -294,7 +303,9 @@ struct TodayHomeView: View {
             VStack {
                 Spacer()
                 Text("4 VOLUMES · 16 CHAPTERS · 118 SPECIMEN PLATES · 32 ATELIER COMICS")
-                    .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                    .standardType(.uiMicro)
+                    .fontWeight(.bold)
+                    .monospaced()
                     .tracking(0.5)
                     .foregroundStyle(goldStroke.opacity(0.9))
                     .padding(.bottom, 10)
@@ -310,7 +321,9 @@ struct TodayHomeView: View {
             JournalCard {
                 VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("\(plan.totalMinutes) MIN GUIDED SESSION · \(plan.dueCards.count) CARDS READY · CH \(plan.chapter.number): \(plan.chapter.title.uppercased())")
-                        .font(.system(size: 10.5, weight: .bold, design: .monospaced))
+                        .standardType(.labelMd)
+                        .fontWeight(.bold)
+                        .monospaced()
                         .tracking(0.6)
                         .foregroundStyle(Color.kymaiaPrimaryStrong)
 
@@ -355,7 +368,9 @@ struct TodayHomeView: View {
                 VStack(alignment: .leading, spacing: Spacing.md) {
                     HStack(alignment: .center, spacing: Spacing.xs) {
                         Text("LIVE 3D & 2D SPECIMEN OBSERVATORY · \(activeSpec.title.uppercased())")
-                            .font(.system(size: 10.5, weight: .bold, design: .monospaced))
+                            .standardType(.labelMd)
+                            .fontWeight(.bold)
+                            .monospaced()
                             .tracking(0.6)
                             .foregroundStyle(Color.kymaiaPrimaryStrong)
                         Spacer()
@@ -425,29 +440,34 @@ struct TodayHomeView: View {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("CAMBRIDGE SCIENCE 8 · FIELD PROOFS")
-                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            .standardType(.labelSm)
+                            .fontWeight(.bold)
+                            .monospaced()
                             .tracking(0.6)
                             .foregroundStyle(brassAccent)
                         Text("\(provenQuestionsCount) of \(store.pack.schoolQuestions.count) answered solo")
-                            .font(.system(size: 21, weight: .bold, design: .serif).monospacedDigit())
+                            .standardType(.headlineMd)
+                            .fontWeight(.bold)
+                            .monospacedDigit()
                             .foregroundStyle(forestInk)
                         Text("Learner's Book 8 & Workbook 8 — tap to practice")
-                            .font(.system(size: 12.5, weight: .regular))
+                            .standardType(.uiBody)
                             .foregroundStyle(Color(red: 0.28, green: 0.35, blue: 0.31))
                     }
                     Spacer()
                     Image(systemName: "checkmark.seal.fill")
-                        .font(.system(size: 26, weight: .semibold))
+                        .standardType(.headlineMd)
+                        .fontWeight(.semibold)
                         .foregroundStyle(brassAccent.opacity(0.85))
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, minHeight: 104, alignment: .topLeading)
                 .background(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    RoundedRectangle(cornerRadius: CornerRadius.medium, style: .continuous)
                         .fill(ragSurface)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    RoundedRectangle(cornerRadius: CornerRadius.medium, style: .continuous)
                         .strokeBorder(brassAccent.opacity(0.55), lineWidth: 1.4)
                 )
             }
@@ -462,29 +482,34 @@ struct TodayHomeView: View {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("SPACED RECALL · HERBARIUM DECK")
-                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            .standardType(.labelSm)
+                            .fontWeight(.bold)
+                            .monospaced()
                             .tracking(0.6)
                             .foregroundStyle(emeraldStroke)
                         Text("\(store.dueFSRSCards.count) cards ready")
-                            .font(.system(size: 21, weight: .bold, design: .serif).monospacedDigit())
+                            .standardType(.headlineMd)
+                            .fontWeight(.bold)
+                            .monospacedDigit()
                             .foregroundStyle(forestInk)
                         Text("Tap for a 3-minute active recall check")
-                            .font(.system(size: 12.5, weight: .regular))
+                            .standardType(.uiBody)
                             .foregroundStyle(Color(red: 0.28, green: 0.35, blue: 0.31))
                     }
                     Spacer()
                     Image(systemName: "rectangle.stack.fill")
-                        .font(.system(size: 26, weight: .semibold))
+                        .standardType(.headlineMd)
+                        .fontWeight(.semibold)
                         .foregroundStyle(emeraldStroke.opacity(0.85))
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, minHeight: 104, alignment: .topLeading)
                 .background(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    RoundedRectangle(cornerRadius: CornerRadius.medium, style: .continuous)
                         .fill(ragSurface)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    RoundedRectangle(cornerRadius: CornerRadius.medium, style: .continuous)
                         .strokeBorder(emeraldStroke.opacity(0.55), lineWidth: 1.4)
                 )
             }
