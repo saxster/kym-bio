@@ -16,6 +16,8 @@
 		0722AC9FDA0D59D1D3A1849B /* MentorPersonasAndCouncil.swift in Sources */ = {isa = PBXBuildFile; fileRef = F289F4810568415F2351A8D8 /* MentorPersonasAndCouncil.swift */; };
 		0CF9BDC71C2011B8903E216B /* ForceArrowsVisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5A8474044179821EF0E1E3 /* ForceArrowsVisual.swift */; };
 		0D088C1CA35C72F3EC9516B0 /* SortClassifyVisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E6C70B5B5773239774B059 /* SortClassifyVisual.swift */; };
+		110FDB55C68B2E543317D37C /* BioBoardsCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C20E9A43598A71B84D2124 /* BioBoardsCatalog.swift */; };
+		11D6281760681170DCFA706D /* BioBoardsAndTypingGuideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCFB4D80FB5CF8D9C85E1BD1 /* BioBoardsAndTypingGuideTests.swift */; };
 		129A6797A4435B9AC8B009F7 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = FFFFB00019DBD344C66B8C90 /* GRDB */; };
 		12DDD2FD81D8FBFAF880B1C3 /* JournalPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1484AA7CF67E37AF4669C255 /* JournalPage.swift */; };
 		154ECD4ED9F764D52B299E96 /* ParticleStatesVisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20174635D58D7F0E1DE7C55 /* ParticleStatesVisual.swift */; };
@@ -137,6 +139,7 @@
 		D2532A15C1F21EA9E8052A3E /* CircuitToggleVisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EE79A1BCCA12DF0AFC56893 /* CircuitToggleVisual.swift */; };
 		D310376F97D61D262B0ABEDC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E3BB03481AA6E2E94B726495 /* Assets.xcassets */; };
 		D412967C3D0A081F9DBCF0C0 /* JournalPaper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09D396F17C39592E7DCAF447 /* JournalPaper.swift */; };
+		D495F30EC99E800DBE6384B8 /* BioBoardsCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C20E9A43598A71B84D2124 /* BioBoardsCatalog.swift */; };
 		D5024DE14A3E1B12DE5D5B6A /* EquationBalanceVisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4580FC489949B13B7D341782 /* EquationBalanceVisual.swift */; };
 		D5FD5BCA68C6E14BB8C4A260 /* SubjectTipPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546DDC5FC77CF25E74D856CB /* SubjectTipPalette.swift */; };
 		D832056451297B2F64E86AE7 /* JournalPaper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09D396F17C39592E7DCAF447 /* JournalPaper.swift */; };
@@ -258,6 +261,7 @@
 		9BD3AF5B4B3B942DE0A46939 /* KymBio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KymBio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9CA5CBF6A774C3F375668CBF /* JournalCardParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalCardParts.swift; sourceTree = "<group>"; };
 		9D82DCDC13B6EC6016C974D6 /* BiologyCoachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiologyCoachView.swift; sourceTree = "<group>"; };
+		A1C20E9A43598A71B84D2124 /* BioBoardsCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BioBoardsCatalog.swift; sourceTree = "<group>"; };
 		A32006BCB76F18B3BB30073A /* SeedPackModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPackModels.swift; sourceTree = "<group>"; };
 		A4E14A30B5BC7617CA23FE6F /* LivingWorldWebStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivingWorldWebStageView.swift; sourceTree = "<group>"; };
 		AB6BD0FCCCA9C55ABAEACD9F /* PHScaleVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PHScaleVisual.swift; sourceTree = "<group>"; };
@@ -293,6 +297,7 @@
 		F56492B2214C9D1A8B07D446 /* KymBioShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KymBioShareExtension.entitlements; sourceTree = "<group>"; };
 		F81D357E488A01630D354E35 /* PeriodicGridVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodicGridVisual.swift; sourceTree = "<group>"; };
 		FC9374E4559CC77AAE15FEEA /* KymBioWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KymBioWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FCFB4D80FB5CF8D9C85E1BD1 /* BioBoardsAndTypingGuideTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BioBoardsAndTypingGuideTests.swift; sourceTree = "<group>"; };
 		FD3507C510FBB2A104C64BF7 /* KymBio-iPad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "KymBio-iPad.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE45E57087E44FF360318E20 /* BiologyTutorCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiologyTutorCanvasView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -338,6 +343,7 @@
 		0BC4928DDA5E0D9A4B3B624F /* LivingWorld */ = {
 			isa = PBXGroup;
 			children = (
+				A1C20E9A43598A71B84D2124 /* BioBoardsCatalog.swift */,
 				025ADF18D7BC5B07F65D47BF /* LivingWorldHomeView.swift */,
 				A4E14A30B5BC7617CA23FE6F /* LivingWorldWebStageView.swift */,
 			);
@@ -662,6 +668,7 @@
 		EBB6A134E025234F49EF25B1 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				FCFB4D80FB5CF8D9C85E1BD1 /* BioBoardsAndTypingGuideTests.swift */,
 				C36E3C56C5CF73893BCDAC7A /* FlashcardAndSynthesisStudioTests.swift */,
 				679A6F4FF3D0548775512FB0 /* KymBioDomainTests.swift */,
 				906320B1230DB7070EC1B5C3 /* LearningEngineCharacterizationTests.swift */,
@@ -952,6 +959,7 @@
 				4D9402D8B9E6D6508A2C25B3 /* AppStore.swift in Sources */,
 				DA802054C2C4FEC77A1ED4C9 /* AppTheme.swift in Sources */,
 				8046C1CF58A5AFB007E3B445 /* AtomBuilderVisual.swift in Sources */,
+				110FDB55C68B2E543317D37C /* BioBoardsCatalog.swift in Sources */,
 				FA49B0B919788D185F7D5E30 /* BioSafetyBindings.swift in Sources */,
 				BE5366B32D3A88F775A31808 /* BioVisualIllustrationCanvas.swift in Sources */,
 				1B1D5EE4F0B4B4E8B9A81F76 /* BiologyBreathingAndResilienceView.swift in Sources */,
@@ -1020,6 +1028,7 @@
 				A7DDEFA7E1E27A38B671930F /* AppStore.swift in Sources */,
 				9EA62A5221D0E107619D0636 /* AppTheme.swift in Sources */,
 				22924E99F7D98B7EAC9D0A7C /* AtomBuilderVisual.swift in Sources */,
+				D495F30EC99E800DBE6384B8 /* BioBoardsCatalog.swift in Sources */,
 				7D97DF5F411C1CD7B32EE258 /* BioSafetyBindings.swift in Sources */,
 				64155D87E3109686C42E5D82 /* BioVisualIllustrationCanvas.swift in Sources */,
 				31D07DCBC79E24862C4E5FD5 /* BiologyBreathingAndResilienceView.swift in Sources */,
@@ -1084,6 +1093,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				11D6281760681170DCFA706D /* BioBoardsAndTypingGuideTests.swift in Sources */,
 				3290DE2634C0EB5D02F7A6DE /* FlashcardAndSynthesisStudioTests.swift in Sources */,
 				3F182D38A2E951B2E534F306 /* KymBioDomainTests.swift in Sources */,
 				15AD7C431DB920F2E73EFABE /* LearningEngineCharacterizationTests.swift in Sources */,

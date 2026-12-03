@@ -3,8 +3,10 @@ import SwiftUI
 struct TodayHomeView: View {
     @EnvironmentObject private var store: AppStore
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.standardTheme) private var theme
     @State private var showingFSRSReviewSheet = false
     @State private var todaySpotlightWidgetId: String = "seed_flame3d"
+    private let pulseStore = BioBoardsCatalog.pulseStore
 
     private var nextQuestion: SchoolScienceQuestion? {
         store.pack.schoolQuestions.first {
@@ -33,6 +35,7 @@ struct TodayHomeView: View {
         ) {
             herbariumFolioHeroSpread
             glanceTilesRow
+            stillFuzzyChaptersCard
             dailyFlowCard
             todayLiveAtlasSpotlightSection
             DailyAtelierHumourComicCard(
@@ -66,6 +69,40 @@ struct TodayHomeView: View {
             NavigationStack {
                 QuestionProofPracticeView(question: question)
                     .environmentObject(store)
+            }
+        }
+    }
+
+    // MARK: - Chapters Marked Still Fuzzy (Zero-Migration Confidence Pulse)
+
+    @ViewBuilder
+    private var stillFuzzyChaptersCard: some View {
+        let fuzzyChapters = pulseStore.stillFuzzyChapterNumbers(in: store.pack.chapters.map(\.number))
+        if !fuzzyChapters.isEmpty {
+            BookKitPaperCard {
+                Text("CHAPTERS MARKED STILL FUZZY")
+                    .standardType(.labelSm)
+                    .tracking(1.0)
+                    .foregroundStyle(theme.bookKitPalette.eyebrowColor)
+                Text("Replay the chapter’s worked-example board or send it straight to Coach as your muddiest point.")
+                    .standardType(.bodySm)
+                    .foregroundStyle(theme.ink.opacity(0.72))
+                FlowLayout(spacing: StandardSpacing.xs) {
+                    ForEach(fuzzyChapters, id: \.self) { chNum in
+                        let title = store.pack.chapters.first(where: { $0.number == chNum })?.title ?? "Ch \(chNum)"
+                        Button("Ch \(chNum) · \(title)") {
+                            store.activeExplorerId = nil
+                            store.activeLivingWorldChapter = chNum
+                            store.selectedRoom = .livingWorld
+                        }
+                        .buttonStyle(BookKitHairlineButtonStyle())
+
+                        Button("Ask Coach") {
+                            store.shareJournalMuddiestPointWithCoach("Chapter \(chNum) (\(title)) still feels fuzzy — walk me through the key mechanism step by step.")
+                        }
+                        .buttonStyle(BookKitHairlineButtonStyle())
+                    }
+                }
             }
         }
     }
@@ -1152,6 +1189,8 @@ struct DailyFlowPlayerSheet: View {
                     .font(.kymaiaBody)
                     .foregroundStyle(Color.kymaiaInk)
 
+                BookKitTypingHintsBar(subject: .biology, expectedText: "\(problem.formulaDisplay) \(problem.expectedUnit)")
+
                 HStack(spacing: Spacing.sm) {
                     TextField("Enter number (\(problem.expectedUnit))", text: $quantInput)
                         .textFieldStyle(.roundedBorder)
@@ -1167,6 +1206,17 @@ struct DailyFlowPlayerSheet: View {
                 if let outcome = quantOutcome {
                     if let trap = outcome.matchedTrap {
                         BuggyBioTrapBanner(trap: trap)
+                        if let trapBoard = BioBoardsCatalog.shared.mistakeBoard(
+                            forId: trap.trapName,
+                            chapterNumber: problem.chapterNumber
+                        ) {
+                            BookKitBoardDisclosure(
+                                board: trapBoard,
+                                boardsRootURL: BioBoardsCatalog.boardsRootURL,
+                                initiallyExpanded: true,
+                                chapterInvariant: trap.visualFixNudge
+                            )
+                        }
                     } else {
                         Text(outcome.diagnosticMessage)
                             .font(.kymaiaCaption.weight(.semibold))

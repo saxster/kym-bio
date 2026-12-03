@@ -50,7 +50,7 @@ def clean_prose_block(md_text: str, max_chars: int = 1200) -> str:
     out_lines = []
     lines = md_text.splitlines()
     i = 0
-    single_line_kinds = {"scene", "story", "live", "fig", "figwide", "figcap"}
+    single_line_kinds = {"scene", "story", "live", "fig", "figwide", "figcap", "board"}
     while i < len(lines):
         stripped = lines[i].strip()
         m_open = re.match(r"^:::(\w+)(?:[ \t]+(.*))?$", stripped)
@@ -228,6 +228,13 @@ def parse_chapters():
         "fireside": "Two Voices",
     }
 
+    board_ids_by_ch: dict[int, list[str]] = {}
+    board_manifest_path = SOURCE_DIR / "live" / "atlas" / "biology" / "boards" / "manifest.json"
+    if board_manifest_path.exists():
+        b_manifest = json.loads(board_manifest_path.read_text(encoding="utf-8"))
+        for entry in b_manifest.get("boards", []):
+            board_ids_by_ch.setdefault(int(entry["chapter"]), []).append(entry["id"])
+
     for ch_num in range(16):
         md_path = src_dir / f"ch{ch_num:02d}.md"
         if not md_path.exists():
@@ -395,6 +402,7 @@ def parse_chapters():
             "callouts": callouts,
             "keyTerms": terms[:24],
             "widgets": widgets,
+            "boardIds": board_ids_by_ch.get(ch_num, []),
             "comics": parse_chapter_comics(lines, ch_num),
             "figures": parse_chapter_figures(lines, ch_num),
         })
@@ -2283,21 +2291,37 @@ def parse_research_grounding():
 def bundle_living_world_book():
     """
     Copies index.html, sw.js, live/, and assets/ into KymBio/KymBio/Resources/LivingWorldBook/
-    so WKWebView can load the entire interactive book + 45 simulations 100% offline.
+    so WKWebView can load the entire interactive book + 45 simulations + Atlas boards 100% offline.
+    Prefers freshly built `source/build/site/` when available, falling back to repo root.
     """
     if BOOK_BUNDLE_DIR.exists():
         shutil.rmtree(BOOK_BUNDLE_DIR)
     BOOK_BUNDLE_DIR.mkdir(parents=True, exist_ok=True)
 
+    built_site = SOURCE_DIR / "build" / "site"
+    site_root = built_site if (built_site / "index.html").exists() else ROOT
+
     for fname in ["index.html", "sw.js", "manifest.webmanifest"]:
-        src = ROOT / fname
+        src = site_root / fname
+        if not src.exists():
+            src = ROOT / fname
         if src.exists():
             shutil.copy2(src, BOOK_BUNDLE_DIR / fname)
 
     for folder in ["live", "assets"]:
-        src_dir = ROOT / folder
+        src_dir = site_root / folder
+        if not src_dir.exists():
+            src_dir = ROOT / folder
         if src_dir.exists():
             shutil.copytree(src_dir, BOOK_BUNDLE_DIR / folder)
+
+    boards_src = SOURCE_DIR / "live" / "atlas" / "biology" / "boards"
+    if boards_src.exists():
+        boards_dst = BOOK_BUNDLE_DIR / "boards"
+        boards_dst.mkdir(parents=True, exist_ok=True)
+        for item in sorted(boards_src.iterdir()):
+            if item.is_file() and item.name not in ("checks.mjs", "embed.html") and item.suffix in (".js", ".json"):
+                shutil.copy2(item, boards_dst / item.name)
 
 
 def main():

@@ -196,6 +196,11 @@
         "redi_jars",
         "leeuwenhoek_scope"
       ],
+      "boardIds": [
+        "bio00-magnification",
+        "bio00-controlled-test",
+        "bio00-size-speck-trap"
+      ],
       "comics": [
         {
           "id": "ch00-prologue",
@@ -510,6 +515,10 @@
         "monsoon_imbibition",
         "seed_flame3d"
       ],
+      "boardIds": [
+        "bio01-atp-coin",
+        "bio01-plant-respire-trap"
+      ],
       "comics": [
         {
           "id": "ch01-opener",
@@ -807,6 +816,11 @@
         "organelle_clues",
         "sav_cubes3d"
       ],
+      "boardIds": [
+        "bio02-sav-cubes",
+        "bio02-plant-mito-trap",
+        "bio02-bigger-cell-trap"
+      ],
       "comics": [
         {
           "id": "ch02-opener",
@@ -1103,6 +1117,11 @@
         "water_potential",
         "osmosis_cells",
         "root_transport"
+      ],
+      "boardIds": [
+        "bio03-osmosis-potato",
+        "bio03-active-pump",
+        "bio03-equilibrium-stop-trap"
       ],
       "comics": [
         {
@@ -1427,6 +1446,11 @@
         "enzyme_barrier",
         "enzyme_conditions",
         "food_detective"
+      ],
+      "boardIds": [
+        "bio04-enzyme-temp",
+        "bio04-enzyme-die-trap",
+        "bio04-used-up-trap"
       ],
       "comics": [
         {
@@ -1759,6 +1783,11 @@
         "limiting_lab",
         "sap_routes"
       ],
+      "boardIds": [
+        "bio05-limiting-factor",
+        "bio05-willow-mass",
+        "bio05-soil-food-trap"
+      ],
       "comics": [
         {
           "id": "ch05-opener",
@@ -2063,6 +2092,11 @@
         "respiration_relay",
         "oxidation_ledger",
         "carrier_routes"
+      ],
+      "boardIds": [
+        "bio06-atp-yield",
+        "bio06-respiration-mass",
+        "bio06-breathing-trap"
       ],
       "comics": [
         {
@@ -2372,6 +2406,12 @@
         "digestive_steps",
         "emulsification",
         "absorption_routes"
+      ],
+      "boardIds": [
+        "bio07-emulsify-lipase",
+        "bio07-villus-routes",
+        "bio07-bile-digest-trap",
+        "bio07-egestion-trap"
       ],
       "comics": [
         {
@@ -2696,6 +2736,11 @@
         "double_pump",
         "vessel_exchange"
       ],
+      "boardIds": [
+        "bio08-double-pump",
+        "bio08-breathing-pressure",
+        "bio08-blue-blood-trap"
+      ],
       "comics": [
         {
           "id": "ch08-opener",
@@ -3019,6 +3064,12 @@
         "reflex_action_potential",
         "synapse_transmission",
         "eye_accommodation_tropism"
+      ],
+      "boardIds": [
+        "bio09-reflex-synapse",
+        "bio09-eye-focus",
+        "bio09-impulse-height-trap",
+        "bio09-auxin-sun-trap"
       ],
       "comics": [
         {
@@ -3364,6 +3415,12 @@
         "nephron_filtration",
         "immunity_vaccine_memory"
       ],
+      "boardIds": [
+        "bio10-glucose-loop",
+        "bio10-nephron-ledger",
+        "bio10-capillary-move-trap",
+        "bio10-vaccine-trap"
+      ],
       "comics": [
         {
           "id": "ch10-opener",
@@ -3677,6 +3734,12 @@
         "dna_base_pairing",
         "codon_cipher_khorana",
         "transcription_translation_ribosome"
+      ],
+      "boardIds": [
+        "bio11-codon-translate",
+        "bio11-chargaff",
+        "bio11-silent-mutation-trap",
+        "bio11-gene-leaves-trap"
       ],
       "comics": [
         {
@@ -3998,6 +4061,10 @@
         "mitosis_meiosis_stepper",
         "stem_cell_expression_lab"
       ],
+      "boardIds": [
+        "bio12-mitosis-meiosis",
+        "bio12-92-chromosomes-trap"
+      ],
       "comics": [
         {
           "id": "ch12-opener",
@@ -4305,6 +4372,11 @@
         "mendel_punnett_simulator",
         "abo_codominance_pedigree",
         "sex_linked_cross_lab"
+      ],
+      "boardIds": [
+        "bio13-punnett-mono",
+        "bio13-abo-codom",
+        "bio13-dominant-common-trap"
       ],
       "comics": [
         {
@@ -4628,6 +4700,10 @@
         "natural_selection_simulator",
         "adaptive_features_selective_breeding"
       ],
+      "boardIds": [
+        "bio14-selection-filter",
+        "bio14-trying-adapt-trap"
+      ],
       "comics": [
         {
           "id": "ch14-opener",
@@ -4950,6 +5026,12 @@
         "ecosystem_trophic_lab",
         "nutrient_cycles_eutrophication",
         "biotech_fermenter_plasmid_lab"
+      ],
+      "boardIds": [
+        "bio15-energy-pyramid",
+        "bio15-eutrophication",
+        "bio15-food-arrow-trap",
+        "bio15-nitrogen-stomata-trap"
       ],
       "comics": [
         {

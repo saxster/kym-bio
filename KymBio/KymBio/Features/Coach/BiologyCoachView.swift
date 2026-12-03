@@ -903,6 +903,8 @@ struct BiologyCoachView: View {
                         .foregroundStyle(Color.kymaiaInk)
 
                     VStack(alignment: .leading, spacing: Spacing.xs) {
+                        BookKitTypingHintsBar(subject: .biology, expectedText: "\(activeQuantProblem.formulaDisplay) \(activeQuantProblem.expectedUnit)")
+
                         TextField(
                             "Enter value and unit (e.g. \(Int(activeQuantProblem.expectedNumericValue)) \(activeQuantProblem.expectedUnit))",
                             text: $quantInput
@@ -937,6 +939,17 @@ struct BiologyCoachView: View {
                     if let outcome = quantOutcome {
                         if let trap = outcome.matchedTrap {
                             BuggyBioTrapBanner(trap: trap)
+                            if let trapBoard = BioBoardsCatalog.shared.mistakeBoard(
+                                forId: trap.trapName,
+                                chapterNumber: activeQuantProblem.chapterNumber
+                            ) {
+                                BookKitBoardDisclosure(
+                                    board: trapBoard,
+                                    boardsRootURL: BioBoardsCatalog.boardsRootURL,
+                                    initiallyExpanded: true,
+                                    chapterInvariant: trap.visualFixNudge
+                                )
+                            }
                         } else {
                             HStack {
                                 JournalChip(

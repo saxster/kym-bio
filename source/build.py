@@ -299,6 +299,23 @@ class Builder:
                 buf.append(line); i += 1; continue
             flush()
             kind, arg = m.group(1), m.group(2).strip()
+            if kind == 'board':
+                board_id = arg.strip().split()[0] if arg.strip() else ''
+                if not board_id:
+                    raise SystemExit(f':::board missing board id in chapter {ch.n}')
+                vol_num = getattr(ch, 'vol', 1) or 1
+                prm_attr = html.escape(json.dumps({'board': board_id}), quote=True)
+                out.append(
+                    f'<figure class="fig board-fig" data-live="atlas_board_v{vol_num}" '
+                    f'data-live-params="{prm_attr}" data-board-id="{html.escape(board_id, quote=True)}">'
+                    f'<div class="board-slot" aria-label="Interactive worked board: {html.escape(board_id, quote=True)}"></div>'
+                    f'</figure>'
+                )
+                last_text = False; note_pos = None
+                i += 1
+                if i < len(lines) and lines[i].strip() == ':::':
+                    i += 1
+                continue
             if kind == 'live':
                 # attach a live (animated / 3D) version to the figure just above: ':::live widget {json}'
                 name, _, prm = arg.partition(' ')
@@ -929,7 +946,7 @@ def iife(entry_src, tag, folder):
     with open(entry, 'w') as f:
         f.write(entry_src)
     try:
-        subprocess.run([esbuild_bin(), entry, '--bundle', '--minify', '--format=iife', '--target=es2020', '--loader:.json=json',
+        subprocess.run([esbuild_bin(), entry, '--bundle', '--minify', '--format=iife', '--target=es2020', '--loader:.json=json', '--loader:.css=text',
                         '--legal-comments=none', f'--outfile={bundle}', '--log-level=warning'], check=True, cwd=ROOT)
         js = open(bundle, encoding='utf-8').read()
     finally:

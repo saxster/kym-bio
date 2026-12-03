@@ -336,6 +336,13 @@ struct QuestionProofPracticeView: View {
                         RoundedRectangle(cornerRadius: CornerRadius.small, style: .continuous)
                             .fill(Color.kymaiaElevatedSurface)
                     )
+                if let board = BioBoardsCatalog.shared.boards(forChapter: question.linkedChapter).first(where: { $0.kind == .example }) {
+                    BookKitBoardDisclosure(
+                        board: board,
+                        boardsRootURL: BioBoardsCatalog.boardsRootURL,
+                        chapterInvariant: question.workedExample
+                    )
+                }
                 answerComposer(label: "Practise writing the explanation in your own words")
             }
 
@@ -353,6 +360,8 @@ struct QuestionProofPracticeView: View {
                         RoundedRectangle(cornerRadius: CornerRadius.small, style: .continuous)
                             .fill(Color.kymaiaElevatedSurface)
                     )
+
+                BookKitTypingHintsBar(subject: .biology, expectedText: "\(question.fadedAnswer) \(question.modelAnswer)")
 
                 HStack(spacing: Spacing.sm) {
                     TextField("Type the missing terms separated by commas or semicolons…", text: $fadedInput)

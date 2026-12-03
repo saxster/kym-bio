@@ -110,12 +110,13 @@ struct LivingWorldChapter: Codable, Identifiable, Equatable, Sendable {
     let callouts: [LivingWorldCallout]
     let keyTerms: [String]
     let widgets: [String]
+    var boardIds: [String] = []
     var comics: [LivingWorldComicStrip] = []
     var figures: [LivingWorldFigureSpec] = []
 
     enum CodingKeys: String, CodingKey {
         case id, number, volumeNumber, volumeTitle, title, subtitle, hookSummary
-        case sections, callouts, keyTerms, widgets, comics, figures
+        case sections, callouts, keyTerms, widgets, boardIds, comics, figures
     }
 
     init(
@@ -130,6 +131,7 @@ struct LivingWorldChapter: Codable, Identifiable, Equatable, Sendable {
         callouts: [LivingWorldCallout],
         keyTerms: [String],
         widgets: [String],
+        boardIds: [String] = [],
         comics: [LivingWorldComicStrip] = [],
         figures: [LivingWorldFigureSpec] = []
     ) {
@@ -144,6 +146,7 @@ struct LivingWorldChapter: Codable, Identifiable, Equatable, Sendable {
         self.callouts = callouts
         self.keyTerms = keyTerms
         self.widgets = widgets
+        self.boardIds = boardIds
         self.comics = comics
         self.figures = figures
     }
@@ -161,6 +164,7 @@ struct LivingWorldChapter: Codable, Identifiable, Equatable, Sendable {
         callouts = try c.decode([LivingWorldCallout].self, forKey: .callouts)
         keyTerms = try c.decode([String].self, forKey: .keyTerms)
         widgets = try c.decode([String].self, forKey: .widgets)
+        boardIds = (try? c.decode([String].self, forKey: .boardIds)) ?? []
         comics = (try? c.decode([LivingWorldComicStrip].self, forKey: .comics)) ?? []
         figures = (try? c.decode([LivingWorldFigureSpec].self, forKey: .figures)) ?? []
     }

@@ -6,5 +6,3 @@
 @_exported import KymTutorAI
 @_exported import KymLiveVoice
 @_exported import KymBookKit
-@_exported import KymLiveVoice
-@_exported import KymBookKit

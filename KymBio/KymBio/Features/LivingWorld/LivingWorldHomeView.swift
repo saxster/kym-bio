@@ -1,5 +1,13 @@
 import SwiftUI
 
+enum BiologyChapterScope: String, CaseIterable, Identifiable, Sendable {
+    case all = "All 16"
+    case cambridgeSpine = "Cambridge 8 Biology Spine"
+    case beyondSchool = "Beyond School"
+
+    var id: String { rawValue }
+}
+
 enum LivingWorldPresentationMode: String, CaseIterable, Identifiable, Sendable {
     case interactiveBeats = "interactive_beats"
     case nativeJournal = "native_journal"
@@ -19,6 +27,7 @@ enum LivingWorldPresentationMode: String, CaseIterable, Identifiable, Sendable {
 struct LivingWorldHomeView: View {
     @EnvironmentObject private var store: AppStore
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.standardTheme) private var theme
     @StateObject private var audioNarrator = ChapterAudioNarrator()
     @State private var presentationMode: LivingWorldPresentationMode = .interactiveWebBook
     @State private var selectedVolumeNumber: Int = 1
@@ -26,6 +35,22 @@ struct LivingWorldHomeView: View {
     @State private var completedDebateChapterIds: Set<Int> = []
     @State private var predictionInputs: [String: String] = [:]
     @State private var unlockedCalloutIds: Set<String> = []
+    @State private var chapterScope: BiologyChapterScope = .all
+    @State private var activeStageID: String = "read"
+    @State private var showReviewGuide: Bool = false
+    @State private var pendingScrollAnchorId: String? = nil
+    private let pulseStore = BioBoardsCatalog.pulseStore
+
+    private func matchesScope(_ chapter: LivingWorldChapter) -> Bool {
+        switch chapterScope {
+        case .all:
+            return true
+        case .cambridgeSpine:
+            return BioBoardsCatalog.cambridgeSpineChapters.contains(chapter.number)
+        case .beyondSchool:
+            return !BioBoardsCatalog.cambridgeSpineChapters.contains(chapter.number)
+        }
+    }
 
     private var activeChapter: LivingWorldChapter? {
         store.pack.chapters.first(where: { $0.number == store.activeLivingWorldChapter })
@@ -37,24 +62,81 @@ struct LivingWorldHomeView: View {
             if presentationMode == .interactiveWebBook {
                 fullBleedInteractiveWebBookView
             } else {
-                JournalPage(
-                    title: "The Living World",
-                    eyebrow: "Story textbook",
-                    subtitle: "First-principles biology across 4 volumes, 16 chapters and 4 interactive explorers"
-                ) {
-                    modeAndExplorersSection
-                    volumeAndChapterPickerSection
-                    switch presentationMode {
-                    case .interactiveBeats:
+                ScrollViewReader { scrollProxy in
+                    JournalPage(
+                        title: "The Living World",
+                        eyebrow: "Story textbook",
+                        subtitle: "First-principles biology across 4 volumes, 16 chapters and 4 interactive explorers"
+                    ) {
+                        modeAndExplorersSection
+
                         if let chapter = activeChapter {
-                            interactiveBeatsChapterView(chapter)
+                            BookKitPaperCard {
+                                HStack(alignment: .center, spacing: StandardSpacing.sm) {
+                                    VStack(alignment: .leading, spacing: StandardSpacing.xxs) {
+                                        Text("CONTINUE WHERE YOU LEFT OFF")
+                                            .standardType(.labelSm)
+                                            .tracking(1.0)
+                                            .foregroundStyle(theme.bookKitPalette.eyebrowColor)
+                                        Text("Ch \(chapter.number) · \(chapter.title)")
+                                            .standardType(.headlineSm)
+                                            .foregroundStyle(theme.ink)
+                                    }
+                                    Spacer(minLength: StandardSpacing.sm)
+                                    Button("Review guide") {
+                                        showReviewGuide = true
+                                    }
+                                    .buttonStyle(BookKitHairlineButtonStyle())
+                                }
+                            }
                         }
-                    case .nativeJournal:
-                        if let chapter = activeChapter {
-                            nativeChapterReaderSection(for: chapter)
+
+                        BookKitWonderShowcaseStrip(
+                            kicker: "WONDER SHOWCASE · INTERACTIVE BIOLOGY LABS",
+                            subtitle: "Jump straight into a live model across Volumes I–IV.",
+                            vignettes: BioBoardsCatalog.wonderVignettes
+                        ) { vignette in
+                            store.activeLivingWorldChapter = vignette.chapterNumber
+                            store.activeExplorerId = nil
+                            if !vignette.widgetId.isEmpty {
+                                store.activeWidgetId = vignette.widgetId
+                                store.selectedRoom = .labsAtlas
+                            } else {
+                                presentationMode = .nativeJournal
+                            }
                         }
-                    case .interactiveWebBook:
-                        interactiveWebStageCard
+                        volumeAndChapterPickerSection
+                        switch presentationMode {
+                        case .interactiveBeats:
+                            if let chapter = activeChapter {
+                                interactiveBeatsChapterView(chapter)
+                            }
+                        case .nativeJournal:
+                            if let chapter = activeChapter {
+                                nativeChapterReaderSection(for: chapter, scrollProxy: scrollProxy)
+                            }
+                        case .interactiveWebBook:
+                            interactiveWebStageCard
+                        }
+                    }
+                    .onAppear {
+                        if let anchorId = pendingScrollAnchorId {
+                            pendingScrollAnchorId = nil
+                            DispatchQueue.main.async {
+                                withAnimation(.easeInOut(duration: 0.25)) {
+                                    scrollProxy.scrollTo(anchorId, anchor: .top)
+                                }
+                            }
+                        }
+                    }
+                    .onChange(of: pendingScrollAnchorId) { _, anchorId in
+                        guard let anchorId else { return }
+                        pendingScrollAnchorId = nil
+                        DispatchQueue.main.async {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                scrollProxy.scrollTo(anchorId, anchor: .top)
+                            }
+                        }
                     }
                 }
             }
@@ -67,6 +149,16 @@ struct LivingWorldHomeView: View {
         }
         .onDisappear {
             audioNarrator.stop()
+        }
+        .sheet(isPresented: $showReviewGuide) {
+            if let chapter = activeChapter {
+                BookKitChapterReviewGuideSheet(
+                    data: BioBoardsCatalog.reviewGuideData(for: chapter)
+                ) { anchorId in
+                    presentationMode = .nativeJournal
+                    pendingScrollAnchorId = anchorId
+                }
+            }
         }
     }
 
@@ -92,6 +184,12 @@ struct LivingWorldHomeView: View {
                     }
                     .buttonStyle(JournalCapsuleButtonStyle(prominence: .tinted, size: .small))
                     .accessibilityIdentifier("living-world.mode-picker")
+
+                    Button("Review Guide & PDF") {
+                        showReviewGuide = true
+                    }
+                    .buttonStyle(JournalCapsuleButtonStyle(prominence: .tinted, size: .small))
+                    .accessibilityIdentifier("living-world.review-guide")
 
                     Button("Book Cover") {
                         store.activeExplorerId = "top"
@@ -246,7 +344,17 @@ struct LivingWorldHomeView: View {
                     }
                 }
 
-                let chaptersInVol = store.pack.chapters.filter { $0.volumeNumber == selectedVolumeNumber }
+                AdaptiveOptionPicker(
+                    "Chapter scope",
+                    selection: $chapterScope,
+                    options: BiologyChapterScope.allCases,
+                    titleForOption: \.rawValue
+                )
+                .accessibilityIdentifier("living-world.scope-picker")
+
+                let chaptersInVol = store.pack.chapters.filter {
+                    (chapterScope == .all ? $0.volumeNumber == selectedVolumeNumber : true) && matchesScope($0)
+                }
                 FlowLayout(spacing: Spacing.xs) {
                     ForEach(chaptersInVol) { ch in
                         let isSelected = ch.number == store.activeLivingWorldChapter
@@ -312,11 +420,56 @@ struct LivingWorldHomeView: View {
     // MARK: - Native Journal Chapter Reader
 
     @ViewBuilder
-    private func nativeChapterReaderSection(for chapter: LivingWorldChapter) -> some View {
+    private func nativeChapterReaderSection(for chapter: LivingWorldChapter, scrollProxy: ScrollViewProxy) -> some View {
         let chapterWidgets = store.pack.widgets.filter { $0.chapter == chapter.number }
         let chapterAtlas = store.pack.atlasLessons.filter { $0.chapter == chapter.number }
         let linkedSchoolUnits = store.pack.schoolTextbook.units.filter {
             $0.livingWorldChapters.contains(chapter.number)
+        }
+
+        let chapterBoards = BioBoardsCatalog.shared.boards(forChapter: chapter.number)
+        let chapterExampleBoards = chapterBoards.filter { $0.kind == .example }
+        let bridge = PhenomenonToMechanismBridge.bridge(forChapter: chapter.number)
+
+        HStack {
+            BookKitScrollStageBar(
+                stages: [
+                    BookKitScrollStageItem(id: "read", title: "1. Read"),
+                    BookKitScrollStageItem(id: "boards", title: "2. Boards (\(chapterExampleBoards.count))"),
+                    BookKitScrollStageItem(id: "debate", title: "3. Debate"),
+                    BookKitScrollStageItem(id: "pulse", title: "4. Pulse"),
+                ],
+                activeStage: activeStageID
+            ) { next in
+                activeStageID = next
+                DispatchQueue.main.async {
+                    withAnimation(.easeInOut(duration: 0.25)) {
+                        scrollProxy.scrollTo("stage-\(next)", anchor: .top)
+                    }
+                }
+            }
+            Button {
+                showReviewGuide = true
+            } label: {
+                Label("Review Guide & PDF", systemImage: "doc.richtext")
+                    .standardType(.labelMd)
+            }
+            .buttonStyle(BookKitHairlineButtonStyle())
+        }
+
+        if !chapterExampleBoards.isEmpty {
+            JournalSection(title: "Interactive Worked-Example Boards") {
+                VStack(alignment: .leading, spacing: StandardSpacing.sm) {
+                    ForEach(chapterExampleBoards) { board in
+                        BookKitBoardDisclosure(
+                            board: board,
+                            boardsRootURL: BioBoardsCatalog.boardsRootURL,
+                            chapterInvariant: bridge.ahaMechanismInvariant
+                        )
+                    }
+                }
+            }
+            .id("stage-boards")
         }
 
         BiologyChapterExplainerBar(
@@ -412,6 +565,7 @@ struct LivingWorldHomeView: View {
                                 .foregroundStyle(Color.kymaiaInk)
                         }
                     }
+                    .id(sec.id)
                     if idx < chapter.figures.count {
                         let fig = chapter.figures[idx]
                         BioChapterVisualPlateCard(
@@ -427,6 +581,7 @@ struct LivingWorldHomeView: View {
                 }
             }
         }
+        .id("stage-read")
 
         // Inline Live 3D / 2D Stage right inside Native Journal Reader
         JournalSection(title: "Interactive 3D & 2D Stage · Chapter \(chapter.number)") {
@@ -521,6 +676,7 @@ struct LivingWorldHomeView: View {
                 completedDebateChapterIds.insert(chapter.number)
             }
         }
+        .id("stage-debate")
 
         // End-of-Chapter 4-Rung Questions & Answers, Flashcard & 5-Question Quick Quiz Bench
         JournalSection(title: "End-of-Chapter Questions & Answers, Flashcards & Quick Quiz") {
@@ -531,6 +687,20 @@ struct LivingWorldHomeView: View {
         if let closer = chapter.closerComic {
             BioComicStripCardView(strip: closer, chapterNumber: chapter.number)
         }
+
+        BookKitChapterPulsePills(
+            chapterNumber: chapter.number,
+            store: pulseStore,
+            prompt: "How did Chapter \(chapter.number) (\(chapter.title)) feel?",
+            onSelect: { pulse in
+                if pulse == .stillFuzzy {
+                    store.updateChapterProgress(chapterNumber: chapter.number, fraction: 0.75)
+                } else if pulse == .madeSense {
+                    store.updateChapterProgress(chapterNumber: chapter.number, fraction: 1.0)
+                }
+            }
+        )
+        .id("stage-pulse")
     }
 
     // MARK: - Step-by-Step Interactive Guide Mode

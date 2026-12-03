@@ -1,0 +1,1 @@
+function c(t,n){let r=t*1e3;return{imageUm:r,M:r/n}}function u(t){let n=6*t*t,r=t*t*t;return{sa:n,vol:r,ratio:n/r}}function a(t,n=!0){return t*(n?32:2)}function i(t){let n=t,r=100-(t+n),o=r/2,e=r/2;return{A:t,T:n,C:o,G:e}}function s(t,n=3,r=.1){let o=[t];for(let e=0;e<n;e++)o.push(o[o.length-1]*r);return o}export{c as a,u as b,a as c,i as d,s as e};
